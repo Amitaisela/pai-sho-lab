@@ -65,7 +65,7 @@ function ratedBlockedReason() {
 function syncRatedToggle() {
   const el = document.getElementById('rated-toggle');
   if (!el) return;
-  // Where there are no accounts (the Lab, the public mirror) there is nothing to toggle.
+  // Where there are no accounts (the Lab) there is nothing to toggle.
   el.hidden = !document.body.hasAttribute('data-accounts');
   const rated = ratedChoice();
   const reason = ratedBlockedReason();

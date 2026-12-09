@@ -1,9 +1,9 @@
-"""Distilled-repo test suite.
+"""Basic test suite.
 
 Covers the engine (board, positions, harmony, clash, rings, save/load)
-plus the two agents that ship in the distilled build: basic_minimax
-and cnn_basic. Self-contained: no import-time dependency on agents
-that the distillation strips.
+plus the two agents that need no extra weights: basic_minimax and
+cnn_basic. Self-contained: no import-time dependency on the optional
+agents that a pruned build leaves out.
 """
 
 import os
@@ -304,8 +304,8 @@ def test_registry_contains_expected_agents():
         assert required in keys, f'missing agent: {required}'
 
 
-def test_house_levels_survive_distillation():
-    # The distilled mirror only ships 2 of the 6 house bots (cnn_basic and
+def test_house_levels_survive_pruning():
+    # A pruned build can ship only 2 of the 6 house bots (cnn_basic and
     # basic_minimax), so their levels (1 and 6) are NOT contiguous here.
     # validate_registry() only requires unique + positive, which is exactly
     # the invariant that survives pruning to any subset; contiguous 1..N
@@ -375,7 +375,7 @@ TESTS = [
     ('CNNBasic/save_load_roundtrip',     test_cnn_save_load_roundtrip),
 
     ('Registry/has_expected_agents',     test_registry_contains_expected_agents),
-    ('Registry/house_levels_survive_distillation', test_house_levels_survive_distillation),
+    ('Registry/house_levels_survive_pruning', test_house_levels_survive_pruning),
 
     ('LocalArena/scripts_run',           test_local_arena_scripts_run),
 ]

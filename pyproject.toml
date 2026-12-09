@@ -9,7 +9,7 @@ description = "A Skud Pai Sho game engine and AI bot framework with a web UI"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [
-    { name = "Amitai Sela", email = "amitaisela@gmail.com" },
+    { name = "Amitai Sela", email = "68296620+Amitaisela@users.noreply.github.com" },
 ]
 requires-python = ">=3.11"
 classifiers = [

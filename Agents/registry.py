@@ -274,9 +274,9 @@ def validate_registry():
                 errors.append(f"{label}: house_level must be a positive integer, got {level!r}")
 
     # house_level values must be unique wherever they're set. Contiguity
-    # (1..N with no gaps) is NOT checked here: the distilled public mirror
-    # only ships 2 of the 6 house bots (cnn_basic=1, basic_minimax=6), so a
-    # contiguous-range rule would fail there by design. "Unique and
+    # (1..N with no gaps) is NOT checked here: a pruned build can
+    # ship only some of the house bots (for example cnn_basic=1 and
+    # basic_minimax=6), so a contiguous-range rule would fail there by design. "Unique and
     # positive" is the invariant that holds in both the full registry and
     # any pruned subset; the full 1..6 contiguous ladder is asserted
     # separately as a whole-roster test in tests/test.py.

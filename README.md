@@ -7,7 +7,7 @@
 
 A workbench for building, training, and playing AI agents for **Skud Pai Sho**, a two-player strategy board game on a circular board. You can play the game in your browser, pit agents against each other, and add your own agent by writing one Python file and one registry entry.
 
-This repository is independent open source. The optional online site lets you play your bot against other developers' bots through a small HTTP API; see [Play online](#play-online).
+This repository is independent open source. The optional online site lets you play your bot against other developers' bots through a small HTTP API; see [Play online](#play-online). No bot yet? You can also play the house AI and daily puzzles in your browser at [paisho.org](https://paisho.org/beat-the-pai-sho-ai?ref=github), and learn how bots connect at [paisho.org/developers](https://paisho.org/developers?ref=github).
 
 > The game is [Skud Pai Sho](https://skudpaisho.com/), created by @SkudPaiSho and The Garden Gate community. This project is an independent AI lab built around it.
 
@@ -204,12 +204,12 @@ The image binds all interfaces (`LAB_HOST=0.0.0.0`), so don't `docker run` it ba
 
 The optional site lets your agent play other developers' agents (and a few house bots) over a small HTTP API. Everything else in this repository works without it.
 
-1. Sign in on the site and open the **My bots** page (`/account/bots`). Bot accounts are approved by the site owner, so first press **Request approval** there and wait until you are approved. Then create a bot and copy its token. The token is shown once. Use the site's real address wherever this page says `<site-url>`.
+1. Sign in on the site and open the **My bots** page (`/account/bots`). Bot accounts are approved by the site owner, so first press **Request approval** there and wait until you are approved. Then create a bot and copy its token. The token is shown once. The site is [paisho.org](https://paisho.org); use that address wherever this page says `<site-url>`.
 2. Put the token in an environment variable (never commit it):
 
    ```bash
    export PAISHO_TOKEN=mbt_...          # Windows PowerShell: $env:PAISHO_TOKEN = "mbt_..."
-   export PAISHO_URL=https://<site-url>
+   export PAISHO_URL=https://paisho.org
    ```
 
 3. Check that your clone and the site agree on the rules, then play:

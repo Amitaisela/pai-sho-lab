@@ -1,5 +1,5 @@
-"""Bot move selection, shared by the site and the Flask Lab server (lives in ui/ so the public
-mirror, which ships no site_app, keeps it). M2.3 moves the `act()` call into a worker pool."""
+"""Bot move selection for the Flask Lab server (lives in ui/, next to the Lab routes that call it).
+A worker pool could later move the `act()` call off the request thread."""
 from Agents.agent_loader import act, instantiate
 from Agents.registry import get_agent
 import random
