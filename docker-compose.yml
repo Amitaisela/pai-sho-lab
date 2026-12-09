@@ -1,0 +1,45 @@
+services:
+  tailscale:
+    image: tailscale/tailscale:latest
+    hostname: mushibot
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY}
+      - TS_STATE_DIR=/var/lib/tailscale
+      # Kernel networking (not userspace): a peer reaching :5000 directly keeps its own tailnet
+      # IP, so it cannot spoof X-Forwarded-For (userspace mode shows it as 127.0.0.1).
+      - TS_USERSPACE=false
+    volumes:
+      - tailscale-state:/var/lib/tailscale
+    cap_add: [NET_ADMIN, NET_RAW]
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    ports:
+      # Host-local only; tailnet peers reach mushibot:5001 (the Lab) through this sidecar.
+      - "127.0.0.1:5001:5001"
+    restart: unless-stopped
+
+  # The Lab (Flask, backend/ui/server.py): board vs reference bots, simulate, train,
+  # leaderboard. Tailnet-only (shares the sidecar's network) and gated by its token:
+  # compose refuses to start it without MUSHIBOT_API_TOKEN. Owns the GPU reservation.
+  lab:
+    build: .
+    command: ["python", "backend/ui/server.py"]
+    network_mode: service:tailscale
+    depends_on: [tailscale]
+    environment:
+      - LAB_HOST=0.0.0.0
+      - LAB_PORT=5001
+      - MUSHIBOT_API_TOKEN=${MUSHIBOT_API_TOKEN:?set MUSHIBOT_API_TOKEN for the Lab}
+    volumes:
+      - ./data:/app/data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  tailscale-state:

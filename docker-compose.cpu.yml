@@ -1,0 +1,6 @@
+services:
+  lab:
+    deploy:
+      resources:
+        reservations:
+          devices: !reset []
